@@ -64,7 +64,6 @@ func (handler *PdfHandler) PdfMerge() http.HandlerFunc {
 			}
 
 			pdfReaders = append(pdfReaders, bytes.NewReader(buf.Bytes()))
-			// inFiles = append(inFiles, header.Filename)
 		}
 
 		var outBuf bytes.Buffer
@@ -175,6 +174,7 @@ func (handler *PdfHandler) PdfFilesConvertZip() http.HandlerFunc {
 		// Отправляем архив клиенту
 		w.Header().Set("Content-Disposition", "attachment; filename=returned_files.zip")
 		w.Header().Set("Content-Type", "application/zip")
+		w.WriteHeader(200)
 
 		if buf != nil {
 			w.Write(buf.Bytes())
@@ -261,5 +261,4 @@ func (handler *PdfHandler) PdfViewOne() http.HandlerFunc {
 
 		http.ServeFile(w, r, filePath)
 	}
-
 }
