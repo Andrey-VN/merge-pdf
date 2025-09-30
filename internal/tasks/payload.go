@@ -5,6 +5,16 @@ type TasksCreateRequest struct {
 	Status string `json:"status" validate:"required,oneof=new pending in_progress done"`
 }
 
+type TasksUpdateRequest struct {
+	Title  string `json:"title,omitempty"`
+	Status string `json:"status" validate:"omitempty,oneof=new pending in_progress done "`
+}
+
+type GetAllTasksResponse struct {
+	Tasks []Task `json:"tasks"`
+	Count int64  `json:"count"`
+}
+
 type Status string
 
 const (

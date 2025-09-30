@@ -15,9 +15,14 @@ func main() {
 	db := db.NewDb(config)
 	router := http.NewServeMux()
 
+	//repository
+	taskRepo := tasks.NewTaskReposirory(db)
+
 	//handler
 	router.HandleFunc("/hello", hello)
-	tasks.NewTasksHandler(router, &tasks.TasksHandlerDeps{Db: db})
+	tasks.NewTasksHandler(router, &tasks.TasksHandlerDeps{
+		TasksRepository: taskRepo,
+	})
 	pdf.NewPdfHandler(router)
 
 	server := http.Server{
